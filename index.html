@@ -13,7 +13,9 @@
     
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #0d6efd, #0dcaf0);
+            --primary-gradient: linear-gradient(135deg, #7f0012 0%, #c8102e 48%, #e11d48 100%);
+            --gold-gradient: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #d97706 78%, #fde047 100%);
+            --crimson-dark: #450009;
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -27,6 +29,292 @@
             justify-content: space-between;
         }
 
+        /* --- SPLASH SCREEN (Merah & Gold Mengkilap) --- */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 20% 18%, rgba(251, 191, 36, 0.28), transparent 42%),
+                radial-gradient(circle at 82% 82%, rgba(245, 158, 11, 0.22), transparent 45%),
+                linear-gradient(145deg, #3b0008 0%, #8b0016 48%, #5c000e 100%);
+            color: #fffbeb;
+            transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+        }
+        #splashScreen.splash-hidden {
+            opacity: 0;
+            transform: scale(1.03);
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-card {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            padding: 36px 28px 30px;
+            border-radius: 26px;
+            text-align: center;
+            background: linear-gradient(165deg, rgba(127, 0, 18, 0.88) 0%, rgba(56, 0, 9, 0.95) 100%);
+            border: 2px solid #38bdf8;
+            box-shadow:
+                0 0 0 1px rgba(186, 230, 253, 0.7), 0 24px 60px rgba(14, 165, 233, 0.32),
+                inset 0 1px 0 rgba(254, 240, 138, 0.55);
+            overflow: hidden;
+        }
+        .splash-card::before {
+            content: "";
+            position: absolute;
+            top: -55%;
+            left: -40%;
+            width: 180%;
+            height: 65%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+            transform: rotate(-8deg);
+            pointer-events: none;
+        }
+        .splash-icon-badge {
+            position: relative;
+            width: 86px;
+            height: 86px;
+            margin: 0 auto 18px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3rem;
+            color: #450009;
+            background: var(--gold-gradient);
+            box-shadow:
+                0 12px 28px rgba(245, 158, 11, 0.42),
+                inset 0 2px 3px rgba(255, 255, 255, 0.85);
+            animation: splashFloat 3s ease-in-out infinite;
+        }
+        @keyframes splashFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .splash-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            background: linear-gradient(90deg, #fef9c3, #fbbf24, #fef08a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .splash-subtitle {
+            font-size: 0.86rem;
+            color: #fde68a;
+            opacity: 0.92;
+            margin-bottom: 24px;
+        }
+        .splash-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #fef3c7;
+            margin-bottom: 8px;
+        }
+        .splash-bar-track {
+            position: relative;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(20, 0, 4, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+        .splash-bar-fill {
+            position: relative;
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--gold-gradient);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.75);
+            transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .splash-bar-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            animation: barShine 1.4s linear infinite;
+        }
+        @keyframes barShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .splash-status {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: #fcd34d;
+            min-height: 20px;
+        }
+        .btn-enter-glossy {
+            position: relative;
+            display: none;
+            width: 100%;
+            margin-top: 18px;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            color: #3b0008;
+            background: var(--gold-gradient);
+            box-shadow:
+                0 10px 26px rgba(245, 158, 11, 0.48),
+                inset 0 2px 2px rgba(255, 255, 255, 0.9),
+                inset 0 -3px 6px rgba(146, 64, 14, 0.45);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-enter-glossy.is-ready {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: enterPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .btn-enter-glossy::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+            transform: skewX(-22deg);
+            animation: glossSweep 2.4s ease-in-out infinite;
+        }
+        @keyframes glossSweep {
+            0% { left: -75%; }
+            55%, 100% { left: 135%; }
+        }
+        @keyframes enterPop {
+            0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .btn-enter-glossy:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 32px rgba(251, 191, 36, 0.62),
+                inset 0 2px 2px rgba(255, 255, 255, 0.95);
+        }
+        .btn-enter-glossy:active {
+            transform: translateY(0) scale(0.98);
+        }
+        .splash-credit {
+            margin-top: 18px;
+            font-size: 0.7rem;
+            color: rgba(254, 243, 199, 0.72);
+        }
+
+        /* --- INNER THEME (Merah & Gold + Border Mengkilap Biru) --- */
+        .blue-gloss-border {
+            position: relative;
+            border: 2px solid #38bdf8 !important;
+            box-shadow:
+                0 0 0 1px rgba(186, 230, 253, 0.75),
+                0 8px 24px rgba(14, 165, 233, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+        }
+        .desktop-view .card-portal {
+            background: linear-gradient(165deg, #fffdf7 0%, #fff1f2 100%);
+            border: 2px solid #38bdf8;
+            box-shadow:
+                0 0 0 1px rgba(125, 211, 252, 0.7),
+                0 10px 26px rgba(14, 165, 233, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+        .desktop-view .card-portal:hover {
+            border-color: #7dd3fc;
+            box-shadow:
+                0 0 0 1.5px rgba(186, 230, 253, 0.95),
+                0 14px 32px rgba(2, 132, 199, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .desktop-view .card-portal .card-icon {
+            color: #b91c1c !important;
+            filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.35));
+        }
+        .desktop-view .card-portal h4 {
+            color: #450009;
+        }
+        .desktop-view .card-portal .btn-portal {
+            background: var(--gold-gradient) !important;
+            color: #3b0008 !important;
+            border: 1.5px solid #38bdf8 !important;
+            font-weight: 700;
+            box-shadow:
+                0 4px 14px rgba(14, 165, 233, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        .desktop-view .card-portal .btn-portal:hover {
+            filter: brightness(1.05);
+            box-shadow:
+                0 6px 18px rgba(56, 189, 248, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+        .mobile-view .app-icon-wrapper {
+            border: 2px solid #38bdf8;
+            box-shadow:
+                0 0 0 1px rgba(186, 230, 253, 0.7),
+                0 8px 18px rgba(14, 165, 233, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        .mobile-view .search-input {
+            border: 1.5px solid #38bdf8 !important;
+            box-shadow:
+                0 0 0 1px rgba(125, 211, 252, 0.55),
+                0 4px 14px rgba(14, 165, 233, 0.25);
+        }
+        .desktop-search-input {
+            border: 2px solid #38bdf8 !important;
+            box-shadow:
+                0 0 0 1px rgba(186, 230, 253, 0.8),
+                0 6px 18px rgba(14, 165, 233, 0.32) !important;
+        }
+        #opsModal .modal-content {
+            background: linear-gradient(165deg, #fffdf7 0%, #fff1f2 100%);
+            border: 2.5px solid #38bdf8;
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1.5px rgba(186, 230, 253, 0.85),
+                0 20px 45px rgba(14, 165, 233, 0.35);
+        }
+        #opsModal .modal-header {
+            background: linear-gradient(135deg, #5c000e 0%, #b91c1c 60%, #d97706 100%) !important;
+            border-bottom: 2px solid #38bdf8;
+        }
+        #opsModal .modal-footer {
+            border-top: 1.5px solid rgba(56, 189, 248, 0.65);
+        }
+        #opsModal .modal-footer .btn[href*="ops"] {
+            background: var(--gold-gradient) !important;
+            color: #3b0008 !important;
+            border: 1.5px solid #38bdf8 !important;
+            font-weight: 700;
+        }
+        .desktop-view footer {
+            background: linear-gradient(135deg, #3b0008 0%, #7f0012 100%);
+            color: #fde68a;
+            border-top: 2px solid #38bdf8;
+            box-shadow: 0 -6px 20px rgba(14, 165, 233, 0.22);
+        }
+        .mobile-view ~ footer {
+            border-top: 1.5px solid #38bdf8;
+            color: #fde68a;
+        }
+
         /* --- DESKTOP VIEW STYLES (Default) --- */
         .portal-header {
             position: sticky;
@@ -36,7 +324,7 @@
             color: white;
             padding: 16px 0;
             margin-bottom: 32px;
-            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.18);
+            box-shadow: 0 6px 22px rgba(127, 0, 18, 0.35); border-bottom: 2px solid rgba(251, 191, 36, 0.75);
             backdrop-filter: blur(10px);
         }
         .portal-header h1 {
@@ -132,7 +420,7 @@
                 display: block !important;
             }
             body {
-                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                background: linear-gradient(160deg, #2b0007 0%, #5c000e 55%, #1f0005 100%);
                 color: #f8fafc;
             }
             .mobile-header {
@@ -141,9 +429,9 @@
                 z-index: 1030;
                 text-align: center;
                 padding: 14px 16px 12px 16px;
-                background: rgba(15, 23, 42, 0.92);
+                background: rgba(66, 0, 10, 0.92);
                 backdrop-filter: blur(12px);
-                border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+                border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
                 box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
             }
             .mobile-header h1 {
@@ -176,7 +464,7 @@
                 padding: 8px 36px 8px 36px;
                 border-radius: 12px;
                 border: 1px solid rgba(148, 163, 184, 0.35);
-                background: rgba(30, 41, 59, 0.9);
+                background: rgba(38, 0, 6, 0.88);
                 color: #f8fafc;
                 font-size: 0.88rem;
                 outline: none;
@@ -185,8 +473,8 @@
                 color: #94a3b8;
             }
             .search-input:focus {
-                border-color: #38bdf8;
-                box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+                border-color: #fbbf24;
+                box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
             }
             .search-clear {
                 position: absolute;
@@ -262,6 +550,32 @@
     </style>
 </head>
 <body>
+    <!-- Splash Screen Merah & Gold Mengkilap -->
+    <div id="splashScreen" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+        <div class="splash-card">
+            <div class="splash-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <h2 id="splashTitle" class="splash-title">Digimap Quick Access Portal</h2>
+            <p class="splash-subtitle">Monitoring Training, OPS &amp; Assessment Sales</p>
+
+            <div class="splash-progress-meta">
+                <span>Memuat portal...</span>
+                <span id="splashPercent">0%</span>
+            </div>
+            <div class="splash-bar-track">
+                <div id="splashBarFill" class="splash-bar-fill"></div>
+            </div>
+            <div id="splashStatus" class="splash-status">Menyiapkan direktori tautan...</div>
+
+            <button type="button" id="btnEnterPortal" class="btn-enter-glossy">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <span>Masuk Portal</span>
+            </button>
+
+            <div class="splash-credit">Concept &amp; Curation by Novi Riyanto</div>
+        </div>
+    </div>
 
     <!-- ========================================== -->
     <!-- DESKTOP VIEW (Tampilan Kartu Penuh)         -->
@@ -569,7 +883,7 @@
     <div class="mobile-view w-100">
         <!-- Header Mobile -->
         <div class="mobile-header">
-            <h1><i class="fa-solid fa-compass me-2 text-info"></i>Digimap Launcher</h1>
+            <h1><i class="fa-solid fa-compass me-2" style="color: #fbbf24;"></i>Digimap Launcher</h1>
             <p>Akses cepat alat operasional & training</p>
             <div class="search-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -829,6 +1143,63 @@
 
             bindFilter('mobileSearchInput', 'mobileSearchClear', '.mobile-view .app-item', 'mobileEmptySearch', true);
             bindFilter('desktopSearchInput', 'desktopSearchClear', '.desktop-view .row > [class*="col-"]', null, false);
+        })();
+    </script>
+    <script>
+        (function () {
+            const splash = document.getElementById('splashScreen');
+            const bar = document.getElementById('splashBarFill');
+            const pctEl = document.getElementById('splashPercent');
+            const statusEl = document.getElementById('splashStatus');
+            const enterBtn = document.getElementById('btnEnterPortal');
+            if (!splash || !bar || !pctEl || !statusEl || !enterBtn) return;
+
+            const steps = [
+                { target: 18, delay: 180, text: 'Menghubungkan direktori Digimap...' },
+                { target: 42, delay: 360, text: 'Memuat modul LOB Champion & Assessment...' },
+                { target: 68, delay: 420, text: 'Menyiapkan panduan Menu OPS & Yearly Score...' },
+                { target: 89, delay: 340, text: 'Menyelaraskan pencarian & tampilan sticky...' },
+                { target: 100, delay: 280, text: 'Siap digunakan.' }
+            ];
+
+            let current = 0;
+            let idx = 0;
+
+            function animateTo(target, onDone) {
+                function tick() {
+                    if (current >= target) {
+                        onDone();
+                        return;
+                    }
+                    const remaining = target - current;
+                    const step = Math.max(1, Math.ceil(remaining * (0.14 + Math.random() * 0.14)));
+                    current = Math.min(target, current + step);
+                    bar.style.width = current + '%';
+                    pctEl.textContent = current + '%';
+                    setTimeout(tick, 45 + Math.floor(Math.random() * 55));
+                }
+                tick();
+            }
+
+            function runNextStep() {
+                if (idx >= steps.length) {
+                    statusEl.textContent = 'Klik tombol di bawah untuk masuk.';
+                    enterBtn.classList.add('is-ready');
+                    enterBtn.focus();
+                    return;
+                }
+                const s = steps[idx++];
+                statusEl.textContent = s.text;
+                setTimeout(() => animateTo(s.target, runNextStep), s.delay);
+            }
+
+            enterBtn.addEventListener('click', function () {
+                splash.classList.add('splash-hidden');
+            });
+
+            window.addEventListener('load', function () {
+                setTimeout(runNextStep, 140);
+            });
         })();
     </script>
 </body>
